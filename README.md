@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CalcTools — 100 Free Online Calculators & Converters
 
-## Getting Started
+A production-ready utility tool website built with **Next.js 14** (App Router), **TypeScript**, and **Tailwind CSS**. Features 100 free client-side tools across 7 categories — no signup, no database, no server-side processing.
 
-First, run the development server:
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push this repo to GitHub
+2. Import the repo at [vercel.com/new](https://vercel.com/new)
+3. Vercel auto-detects Next.js — click **Deploy**
+4. Update `SITE_URL` in `src/lib/tools.ts` with your actual domain
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── layout.tsx              # Root layout (header, footer, dark mode, AdSense placeholder)
+│   ├── page.tsx                # Homepage (search, category filter, card grid)
+│   ├── sitemap.ts              # Auto-generated sitemap.xml (104 pages)
+│   ├── robots.ts               # robots.txt
+│   ├── about/page.tsx          # About page
+│   ├── privacy-policy/page.tsx # Privacy policy
+│   ├── contact/page.tsx        # Contact page
+│   └── tools/[slug]/page.tsx   # Dynamic tool page (SEO, JSON-LD, breadcrumbs)
+├── components/
+│   ├── Header.tsx              # Sticky header with dark mode toggle
+│   ├── Footer.tsx              # Footer with site links
+│   ├── Breadcrumb.tsx          # Reusable breadcrumb navigation
+│   ├── ToolCard.tsx            # Tool card for homepage grid
+│   ├── ToolRenderer.tsx        # Dynamic tool component loader (100 entries)
+│   ├── ContactForm.tsx         # Client-side contact form
+│   └── tools/                  # 100 individual tool components
+│       ├── BmiCalculator.tsx
+│       ├── MortgageCalculator.tsx
+│       └── ... (100 files)
+└── lib/
+    └── tools.ts                # Tool metadata, categories, helpers, site config
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Adding AdSense
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+After Google AdSense approval:
 
-## Deploy on Vercel
+1. **Publisher ID** — In `src/app/layout.tsx`, replace the `{/* ADSENSE_PUBLISHER_ID */}` comment with:
+   ```html
+   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2. **Ad Slots** — In `src/app/tools/[slug]/page.tsx`, replace `{/* ADSENSE_SLOT_1 */}` and `{/* ADSENSE_SLOT_2 */}` with your ad unit code.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Adding New Tools
+
+1. Add the tool metadata to the `tools` array in `src/lib/tools.ts`
+2. Create the component in `src/components/tools/YourTool.tsx`
+3. Register it in `src/components/ToolRenderer.tsx`
+4. The sitemap, homepage, and SEO are all auto-generated
+
+## Tech Stack
+
+- **Next.js 14** (App Router, Static Site Generation)
+- **TypeScript**
+- **Tailwind CSS** (with dark mode)
+- **No database** — all tools are client-side
+- **Vercel-ready** (free tier compatible)
+
+## SEO Features
+
+- Unique `<title>` and `<meta description>` per tool
+- JSON-LD structured data (WebApplication + BreadcrumbList)
+- OpenGraph and Twitter Card meta tags
+- Auto-generated sitemap.xml (104 URLs)
+- Canonical URLs on every page
+- Internal linking via Related Tools sections
+
+## Categories (100 Tools)
+
+| Category | Count |
+|----------|-------|
+| Finance | 20 |
+| Health | 15 |
+| Everyday Life | 15 |
+| Unit Converters | 15 |
+| Business | 15 |
+| Math & Science | 10 |
+| Fun & Random | 10 |
